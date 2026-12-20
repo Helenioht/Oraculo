@@ -1,0 +1,1019 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oráculo do Pêndulo</title>
+    <style>
+        :root {
+            --bg-deep: #0b0e1a;
+            --bg-mid: #11162a;
+            --bg-glow: #1b2447;
+            --gold: #d4af37;
+            --gold-light: #f5d77f;
+            --gold-dark: #8c6b1a;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% 22%, var(--bg-glow) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+            color: var(--text-main);
+        }
+
+        .font-mystic {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            letter-spacing: 0.08em;
+        }
+
+        /* Fundo de estrelas */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.9); }
+            50% { opacity: 0.9; transform: scale(1.2); }
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .zodiac-spin {
+            animation: slowSpin 80s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Estrutura principal sem rolagem */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* TOPO */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(11, 14, 26, 0.72);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            backdrop-filter: blur(8px);
+            flex-shrink: 0;
+        }
+
+        .lang-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            background: rgba(17, 22, 42, 0.85);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+            color: var(--bg-deep);
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+        }
+
+        .app-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            background: rgba(17, 22, 42, 0.82);
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .exit-btn {
+            border-color: rgba(244, 63, 94, 0.55);
+            background: rgba(136, 19, 55, 0.42);
+            color: #fecdd3;
+        }
+
+        .exit-btn:hover {
+            background: rgba(225, 29, 72, 0.85);
+            color: #fff;
+        }
+
+        /* CENTRO */
+        .stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 8px 12px 6px 12px;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .mage-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 4px;
+        }
+
+        .zodiac-wrapper {
+            position: relative;
+            width: clamp(104px, 18vh, 148px);
+            height: clamp(104px, 18vh, 148px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zodiac-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
+        }
+
+        .mage-svg {
+            position: relative;
+            width: 68%;
+            height: 68%;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+        }
+
+        .instruction {
+            font-size: clamp(11.5px, 1.8vw, 13.5px);
+            color: rgba(245, 215, 127, 0.92);
+            text-align: center;
+            max-width: 520px;
+            line-height: 1.3;
+            padding: 0 6px;
+        }
+
+        /* Card do Pêndulo */
+        .pendulum-card {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            min-height: 180px;
+            margin-top: 4px;
+            background: linear-gradient(180deg, rgba(17, 22, 42, 0.72) 0%, rgba(11, 14, 26, 0.88) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 215, 127, 0.16);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #pendulumCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .status-pill {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            background: rgba(11, 14, 26, 0.82);
+            color: var(--gold-light);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .status-pill.highlight {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--gold-light);
+            transform: translateX(-50%) scale(1.06);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+        }
+
+        /* BASE: Botão principal fixo e chamativo */
+        .bottom-bar {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
+            flex-shrink: 0;
+        }
+
+        .main-action-btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--gold-light);
+            background: linear-gradient(180deg, #f5d77f 0%, #d4af37 55%, #a8821d 100%);
+            color: #0b0e1a;
+            font-size: clamp(14px, 2.2vw, 16px);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
+        }
+
+        .main-action-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        .main-action-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        .main-action-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        /* Tela de despedida */
+        .exit-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(6, 8, 16, 0.94);
+            backdrop-filter: blur(10px);
+        }
+
+        .exit-overlay.visible {
+            display: flex;
+        }
+
+        .exit-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 32px 24px;
+            border-radius: 22px;
+            text-align: center;
+            background: linear-gradient(180deg, #131932 0%, #0b0e1a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .exit-emblem {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: rgba(212, 175, 55, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--gold-light);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+        }
+
+        .exit-title {
+            font-size: 22px;
+            color: var(--gold-light);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .exit-msg {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .return-btn {
+            margin-top: 6px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--gold-light);
+            background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+            color: #0b0e1a;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .return-btn:active {
+            transform: scale(0.96);
+        }
+
+        @media (max-width: 520px) {
+            .app-title {
+                display: none;
+            }
+            .btn-label-desktop {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrelas animadas ao fundo -->
+    <div id="starfield"></div>
+
+    <div class="app-shell">
+        <!-- TOPO: Idiomas, Título, Som e Sair -->
+        <header class="topbar">
+            <div class="lang-group" role="group" aria-label="Idioma">
+                <button type="button" data-lang="pt" class="lang-btn active">PT</button>
+                <button type="button" data-lang="en" class="lang-btn">EN</button>
+                <button type="button" data-lang="es" class="lang-btn">ES</button>
+                <button type="button" data-lang="fr" class="lang-btn">FR</button>
+            </div>
+
+            <h1 id="appTitle" class="app-title font-mystic">Oráculo do Pêndulo</h1>
+
+            <div class="top-actions">
+                <button id="soundBtn" type="button" class="icon-btn" title="Som">
+                    <span id="soundIcon">🔊</span>
+                    <span id="soundLabel" class="btn-label-desktop">Som</span>
+                </button>
+                <button id="exitBtn" type="button" class="icon-btn exit-btn">
+                    <span aria-hidden="true">⏻</span>
+                    <span id="exitLabel">Sair</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- CENTRO: Mago + Zodíaco + Instrução + Pêndulo -->
+        <main class="stage">
+            <section class="mage-section">
+                <div class="zodiac-wrapper">
+                    <!-- Halo com os 12 símbolos do zodíaco -->
+                    <svg viewBox="0 0 220 220" class="zodiac-svg zodiac-spin" aria-hidden="true">
+                        <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <circle cx="110" cy="110" r="76" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1"/>
+                        <g id="zodiacSymbolsGroup" fill="#f5d77f" font-size="14" font-family="serif" text-anchor="middle" dominant-baseline="central"></g>
+                    </svg>
+
+                    <!-- Ilustração vetorial SVG do Mago / Alquimista -->
+                    <svg viewBox="0 0 120 120" class="mage-svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5d77f"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#8c6b1a"/>
+                            </linearGradient>
+                            <linearGradient id="robeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1e3a8a"/>
+                                <stop offset="100%" stop-color="#0b0e1a"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Halo -->
+                        <circle cx="60" cy="58" r="42" fill="rgba(212,175,55,0.08)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                        <!-- Manto -->
+                        <path d="M22 108 C24 80, 40 70, 60 70 C80 70, 96 80, 98 108 Z" fill="url(#robeGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                        <!-- Estrela -->
+                        <path d="M60 81 L62.5 87 L69 87.5 L64 91.5 L65.5 98 L60 94.5 L54.5 98 L56 91.5 L51 87.5 L57.5 87 Z" fill="url(#goldGrad)" opacity="0.92"/>
+                        <!-- Barba -->
+                        <path d="M46 58 Q60 92 74 58 Q68 64 60 64 Q52 64 46 58 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+                        <!-- Rosto -->
+                        <path d="M47 46 L73 46 L71 58 Q60 63 49 58 Z" fill="#1e293b"/>
+                        <circle cx="54" cy="52" r="1.8" fill="#f5d77f"/>
+                        <circle cx="66" cy="52" r="1.8" fill="#f5d77f"/>
+                        <!-- Chapéu -->
+                        <ellipse cx="60" cy="45" rx="34" ry="8" fill="#172554" stroke="url(#goldGrad)" stroke-width="1.8"/>
+                        <path d="M36 44 Q48 16 62 12 Q68 20 84 44 Z" fill="url(#robeGrad)" stroke="url(#goldGrad)" stroke-width="1.6"/>
+                        <path d="M58 23 A6 6 0 1 0 65 31 A4.5 4.5 0 1 1 58 23 Z" fill="#f5d77f"/>
+                        <!-- Cajado -->
+                        <line x1="94" y1="40" x2="94" y2="108" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="94" cy="36" r="6" fill="url(#goldGrad)" opacity="0.92"/>
+                        <circle cx="94" cy="36" r="2.4" fill="#ffffff"/>
+                    </svg>
+                </div>
+
+                <p id="instructionText" class="instruction">
+                    Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo para parar o pêndulo!
+                </p>
+            </section>
+
+            <!-- Área do Pêndulo em Canvas -->
+            <div class="pendulum-card">
+                <canvas id="pendulumCanvas"></canvas>
+                <div id="statusPill" class="status-pill font-mystic">Alternando posições...</div>
+            </div>
+        </main>
+
+        <!-- BASE: Botão principal grande e fixo -->
+        <footer class="bottom-bar">
+            <button id="mainActionBtn" type="button" class="main-action-btn font-mystic">
+                Tocar para Parar o Pêndulo
+            </button>
+        </footer>
+    </div>
+
+    <!-- Tela de Despedida ao clicar em Sair -->
+    <div id="exitOverlay" class="exit-overlay" role="dialog" aria-modal="true">
+        <div class="exit-card">
+            <div class="exit-emblem">✦</div>
+            <h2 id="byeTitle" class="exit-title font-mystic">Até breve!</h2>
+            <p id="byeMsg" class="exit-msg">
+                Obrigado por consultar o Oráculo do Pêndulo. Que a clareza e a boa sorte iluminem o seu caminho.
+            </p>
+            <button id="returnBtn" type="button" class="return-btn">Retornar ao Oráculo</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Traduções (PT, EN, ES, FR)
+            const I18N = {
+                pt: {
+                    title: 'Oráculo do Pêndulo',
+                    instruction: 'Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo ou no pêndulo para parar!',
+                    statusSwapping: 'Alternando posições...',
+                    statusStopping: 'O destino gira...',
+                    answerPrefix: 'Resposta:',
+                    btnStop: 'Tocar para Parar o Pêndulo',
+                    btnNew: 'Nova Pergunta',
+                    sound: 'Som',
+                    exit: 'Sair',
+                    byeTitle: 'Até breve!',
+                    byeMsg: 'Obrigado por consultar o Oráculo do Pêndulo. Que a clareza e a boa sorte iluminem o seu caminho.',
+                    returnBtn: 'Retornar ao Oráculo',
+                    options: ['SIM', 'NÃO', 'TALVEZ', 'JAMAIS']
+                },
+                en: {
+                    title: 'Pendulum Oracle',
+                    instruction: 'Focus on your question while the answers keep shifting. Tap the button below or the pendulum to stop!',
+                    statusSwapping: 'Shifting positions...',
+                    statusStopping: 'Fate is turning...',
+                    answerPrefix: 'Answer:',
+                    btnStop: 'Tap to Stop the Pendulum',
+                    btnNew: 'New Question',
+                    sound: 'Sound',
+                    exit: 'Exit',
+                    byeTitle: 'Farewell!',
+                    byeMsg: 'Thank you for consulting the Pendulum Oracle. May clarity and good fortune guide your path.',
+                    returnBtn: 'Return to Oracle',
+                    options: ['YES', 'NO', 'MAYBE', 'NEVER']
+                },
+                es: {
+                    title: 'Oráculo del Péndulo',
+                    instruction: 'Piensa en tu pregunta mientras las respuestas cambian de lugar. ¡Toca el botón de abajo o el péndulo para detenerlo!',
+                    statusSwapping: 'Cambiando posiciones...',
+                    statusStopping: 'El destino gira...',
+                    answerPrefix: 'Respuesta:',
+                    btnStop: 'Tocar para Detener el Péndulo',
+                    btnNew: 'Nueva Pregunta',
+                    sound: 'Sonido',
+                    exit: 'Salir',
+                    byeTitle: '¡Hasta pronto!',
+                    byeMsg: 'Gracias por consultar el Oráculo del Péndulo. Que la claridad y la buena suerte iluminen tu camino.',
+                    returnBtn: 'Volver al Oráculo',
+                    options: ['SÍ', 'NO', 'TAL VEZ', 'JAMÁS']
+                },
+                fr: {
+                    title: 'Oracle du Pendule',
+                    instruction: 'Pensez à votre question pendant que les réponses changent de place. Touchez le bouton ci-dessous ou le pendule pour arrêter !',
+                    statusSwapping: 'Changement de positions...',
+                    statusStopping: 'Le destin tourne...',
+                    answerPrefix: 'Réponse :',
+                    btnStop: 'Toucher pour Arrêter le Pendule',
+                    btnNew: 'Nouvelle Question',
+                    sound: 'Son',
+                    exit: 'Quitter',
+                    byeTitle: 'À bientôt !',
+                    byeMsg: 'Merci d’avoir consulté l’Oracle du Pendule. Que la clarté et la chance accompagnent votre chemin.',
+                    returnBtn: 'Retourner à l’Oracle',
+                    options: ['OUI', 'NON', 'PEUT-ÊTRE', 'JAMAIS']
+                }
+            };
+
+            let currentLang = 'pt';
+            let soundEnabled = true;
+            let audioCtx = null;
+
+            // Mapeamento dos slots: slotOrder[posiçãoNoArco] = índice da opção em I18N[lang].options
+            let slotOrder = [0, 1, 2, 3];
+            let labelFade = 1;           // Opacidade suave durante troca de posições
+            let swapTimer = null;        // Intervalo contínuo de embaralhamento
+            const SWAP_INTERVAL_MS = 1350;
+
+            // Estados do pêndulo: 'oscillating' | 'stopping' | 'stopped'
+            let state = 'oscillating';
+            let angle = 0;
+            let simTime = 0;
+            let targetSlot = -1;
+            let startStopAngle = 0;
+            let stopProgress = 0;
+            let lastFrameTime = 0;
+
+            const SECTOR_ANGLES = [-0.75, -0.25, 0.25, 0.75];
+
+            // Elementos DOM
+            const canvas = document.getElementById('pendulumCanvas');
+            const ctx = canvas.getContext('2d');
+            const appTitle = document.getElementById('appTitle');
+            const instructionText = document.getElementById('instructionText');
+            const statusPill = document.getElementById('statusPill');
+            const mainActionBtn = document.getElementById('mainActionBtn');
+            const soundBtn = document.getElementById('soundBtn');
+            const soundIcon = document.getElementById('soundIcon');
+            const soundLabel = document.getElementById('soundLabel');
+            const exitBtn = document.getElementById('exitBtn');
+            const exitLabel = document.getElementById('exitLabel');
+            const exitOverlay = document.getElementById('exitOverlay');
+            const byeTitle = document.getElementById('byeTitle');
+            const byeMsg = document.getElementById('byeMsg');
+            const returnBtn = document.getElementById('returnBtn');
+            const langBtns = document.querySelectorAll('.lang-btn');
+
+            let width = 600;
+            let height = 300;
+
+            // 2. Fundo de estrelas e círculo do zodíaco
+            function initDecor() {
+                const sf = document.getElementById('starfield');
+                for (let i = 0; i < 45; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'star';
+                    const size = Math.random() * 2.2 + 0.8;
+                    s.style.width = size + 'px';
+                    s.style.height = size + 'px';
+                    s.style.left = (Math.random() * 100) + '%';
+                    s.style.top = (Math.random() * 100) + '%';
+                    s.style.setProperty('--dur', (2.5 + Math.random() * 4) + 's');
+                    s.style.setProperty('--delay', (Math.random() * 4) + 's');
+                    sf.appendChild(s);
+                }
+
+                const group = document.getElementById('zodiacSymbolsGroup');
+                const symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+                symbols.forEach((sym, i) => {
+                    const rad = (i * 30 - 90) * (Math.PI / 180);
+                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    text.setAttribute('x', 110 + 89 * Math.cos(rad));
+                    text.setAttribute('y', 110 + 89 * Math.sin(rad));
+                    text.textContent = sym;
+                    group.appendChild(text);
+                });
+            }
+
+            // 3. Áudio místico (Web Audio API)
+            function ensureAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playMysticMelody() {
+                if (!soundEnabled) return;
+                try {
+                    ensureAudio();
+                    const notes = [392.00, 493.88, 587.33, 739.99, 987.77];
+                    const now = audioCtx.currentTime;
+                    notes.forEach((freq, i) => {
+                        const start = now + i * 0.13;
+                        const osc = audioCtx.createOscillator();
+                        const over = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const overGain = audioCtx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, start);
+                        over.type = 'triangle';
+                        over.frequency.setValueAtTime(freq * 2, start);
+                        overGain.gain.value = 0.12;
+
+                        osc.connect(gain);
+                        over.connect(overGain);
+                        overGain.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        gain.gain.setValueAtTime(0.001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.04);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + 1.3);
+
+                        osc.start(start);
+                        over.start(start);
+                        osc.stop(start + 1.35);
+                        over.stop(start + 1.35);
+                    });
+                } catch (e) {
+                    // Ignora caso áudio esteja bloqueado
+                }
+            }
+
+            // 4. Embaralhamento contínuo com transição suave (fade out -> troca -> fade in)
+            function shuffleSlotsOnce() {
+                if (state !== 'oscillating') return;
+
+                // Fade out rápido
+                labelFade = 0.15;
+                setTimeout(() => {
+                    if (state !== 'oscillating') {
+                        labelFade = 1;
+                        return;
+                    }
+                    // Embaralha garantindo que mude a ordem
+                    const prev = slotOrder.join(',');
+                    let next = [...slotOrder];
+                    for (let tries = 0; tries < 6; tries++) {
+                        for (let i = next.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            const tmp = next[i];
+                            next[i] = next[j];
+                            next[j] = tmp;
+                        }
+                        if (next.join(',') !== prev) break;
+                    }
+                    slotOrder = next;
+                    labelFade = 1;
+                }, 140);
+            }
+
+            function startContinuousShuffle() {
+                stopContinuousShuffle();
+                swapTimer = setInterval(shuffleSlotsOnce, SWAP_INTERVAL_MS);
+            }
+
+            function stopContinuousShuffle() {
+                if (swapTimer) {
+                    clearInterval(swapTimer);
+                    swapTimer = null;
+                }
+                labelFade = 1;
+            }
+
+            // 5. Atualização de Idioma e Textos
+            function updateUI() {
+                const t = I18N[currentLang];
+                document.title = t.title;
+                appTitle.textContent = t.title;
+                instructionText.textContent = t.instruction;
+                soundLabel.textContent = t.sound;
+                exitLabel.textContent = t.exit;
+                byeTitle.textContent = t.byeTitle;
+                byeMsg.textContent = t.byeMsg;
+                returnBtn.textContent = t.returnBtn;
+
+                if (state === 'oscillating') {
+                    statusPill.textContent = t.statusSwapping;
+                    statusPill.classList.remove('highlight');
+                    mainActionBtn.textContent = t.btnStop;
+                    mainActionBtn.disabled = false;
+                } else if (state === 'stopping') {
+                    statusPill.textContent = t.statusStopping;
+                    statusPill.classList.remove('highlight');
+                    mainActionBtn.textContent = t.statusStopping;
+                    mainActionBtn.disabled = true;
+                } else if (state === 'stopped' && targetSlot >= 0) {
+                    const chosenWord = t.options[slotOrder[targetSlot]];
+                    statusPill.textContent = `${t.answerPrefix} ${chosenWord}`;
+                    statusPill.classList.add('highlight');
+                    mainActionBtn.textContent = t.btnNew;
+                    mainActionBtn.disabled = false;
+                }
+
+                langBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+                });
+            }
+
+            // 6. Controle de Estados
+            function triggerStopAndDraw() {
+                if (state !== 'oscillating') return;
+                ensureAudio();
+                // Para imediatamente o embaralhamento contínuo, fixando as posições atuais
+                stopContinuousShuffle();
+                startStopAngle = angle;
+                targetSlot = Math.floor(Math.random() * 4);
+                stopProgress = 0;
+                state = 'stopping';
+                updateUI();
+            }
+
+            function restartOracle() {
+                state = 'oscillating';
+                targetSlot = -1;
+                stopProgress = 0;
+                updateUI();
+                startContinuousShuffle();
+            }
+
+            // 7. Canvas Responsivo & Física do Pêndulo
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = Math.max(100, rect.width);
+                height = Math.max(140, rect.height);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function draw(now) {
+                if (!lastFrameTime) lastFrameTime = now;
+                const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+                lastFrameTime = now;
+
+                // Física suave
+                if (state === 'oscillating') {
+                    simTime += dt * 2.05;
+                    angle = Math.sin(simTime) * 0.82;
+                } else if (state === 'stopping') {
+                    stopProgress = Math.min(1, stopProgress + dt * 0.62);
+                    const targetAngle = SECTOR_ANGLES[targetSlot];
+                    const ease = 1 - Math.pow(1 - stopProgress, 3);
+                    const wobble = Math.sin(stopProgress * Math.PI * 5) * (1 - stopProgress) * 0.25;
+                    angle = startStopAngle + (targetAngle - startStopAngle) * ease + wobble;
+
+                    if (stopProgress >= 1) {
+                        angle = targetAngle;
+                        state = 'stopped';
+                        updateUI();
+                        playMysticMelody();
+                    }
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                const pivotX = width / 2;
+                const pivotY = 44;
+                const rodLen = Math.max(85, Math.min(height - 96, width * 0.42));
+                const arcRadius = rodLen + 18;
+
+                // Arco dourado tracejado
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(pivotX, pivotY, arcRadius, Math.PI / 2 - 0.94, Math.PI / 2 + 0.94);
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.30)';
+                ctx.lineWidth = 1.8;
+                ctx.setLineDash([5, 6]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.restore();
+
+                // Os 4 pontos de resposta (ordem atual de slotOrder)
+                const words = I18N[currentLang].options;
+                SECTOR_ANGLES.forEach((secAngle, slotIdx) => {
+                    const px = pivotX + Math.sin(secAngle) * arcRadius;
+                    const py = pivotY + Math.cos(secAngle) * arcRadius;
+                    const isSelected = (state === 'stopped' && slotIdx === targetSlot);
+                    const word = words[slotOrder[slotIdx]];
+
+                    ctx.save();
+                    if (isSelected) {
+                        const pulse = 1 + Math.sin(now * 0.008) * 0.14;
+                        const glow = ctx.createRadialGradient(px, py, 2, px, py, 38 * pulse);
+                        glow.addColorStop(0, 'rgba(245, 215, 127, 0.95)');
+                        glow.addColorStop(0.45, 'rgba(212, 175, 55, 0.48)');
+                        glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                        ctx.fillStyle = glow;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 38 * pulse, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Ponto marcador
+                    ctx.beginPath();
+                    ctx.arc(px, py, isSelected ? 10 : 6, 0, Math.PI * 2);
+                    ctx.fillStyle = isSelected ? '#f5d77f' : 'rgba(212, 175, 55, 0.45)';
+                    ctx.fill();
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(245, 215, 127, 0.75)';
+                    ctx.stroke();
+
+                    // Texto com fade suave durante a troca contínua
+                    ctx.globalAlpha = isSelected ? 1 : labelFade;
+                    ctx.font = `${isSelected ? '800' : '700'} ${isSelected ? '15px' : '12.5px'} Georgia, serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillStyle = isSelected ? '#f5d77f' : 'rgba(248, 250, 252, 0.9)';
+                    if (isSelected) {
+                        ctx.shadowColor = 'rgba(212, 175, 55, 0.95)';
+                        ctx.shadowBlur = 14;
+                    }
+                    ctx.fillText(word, px, py + 14);
+                    ctx.restore();
+                });
+
+                // Haste e Cristal do Pêndulo
+                const bobX = pivotX + Math.sin(angle) * rodLen;
+                const bobY = pivotY + Math.cos(angle) * rodLen;
+
+                ctx.save();
+                // Pino superior
+                ctx.beginPath();
+                ctx.arc(pivotX, pivotY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#d4af37';
+                ctx.fill();
+                ctx.strokeStyle = '#f5d77f';
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+
+                // Corrente/Haste
+                ctx.beginPath();
+                ctx.moveTo(pivotX, pivotY);
+                ctx.lineTo(bobX, bobY);
+                const rodGrad = ctx.createLinearGradient(pivotX, pivotY, bobX, bobY);
+                rodGrad.addColorStop(0, '#f5d77f');
+                rodGrad.addColorStop(0.5, '#d4af37');
+                rodGrad.addColorStop(1, '#fff3c4');
+                ctx.strokeStyle = rodGrad;
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+
+                // Cristal Dourado
+                ctx.translate(bobX, bobY);
+                ctx.rotate(-angle);
+
+                const gemGlow = ctx.createRadialGradient(0, 4, 2, 0, 4, 26);
+                gemGlow.addColorStop(0, 'rgba(245, 215, 127, 0.6)');
+                gemGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                ctx.fillStyle = gemGlow;
+                ctx.beginPath();
+                ctx.arc(0, 4, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -10);
+                ctx.lineTo(10, 4);
+                ctx.lineTo(0, 22);
+                ctx.lineTo(-10, 4);
+                ctx.closePath();
+
+                const gemGrad = ctx.createLinearGradient(-10, -10, 10, 22);
+                gemGrad.addColorStop(0, '#fef9c3');
+                gemGrad.addColorStop(0.45, '#d4af37');
+                gemGrad.addColorStop(1, '#785a12');
+                ctx.fillStyle = gemGrad;
+                ctx.fill();
+                ctx.strokeStyle = '#f5d77f';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                // Reflexo central
+                ctx.beginPath();
+                ctx.moveTo(0, -10);
+                ctx.lineTo(4, 4);
+                ctx.lineTo(0, 22);
+                ctx.lineTo(-4, 4);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                ctx.fill();
+
+                ctx.restore();
+
+                requestAnimationFrame(draw);
+            }
+
+            // 8. Eventos
+            mainActionBtn.addEventListener('click', () => {
+                if (state === 'oscillating') {
+                    triggerStopAndDraw();
+                } else if (state === 'stopped') {
+                    restartOracle();
+                }
+            });
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (state === 'oscillating') {
+                    triggerStopAndDraw();
+                } else if (state === 'stopped') {
+                    restartOracle();
+                }
+            });
+
+            soundBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+            });
+
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentLang = btn.dataset.lang;
+                    updateUI();
+                });
+            });
+
+            exitBtn.addEventListener('click', () => {
+                exitOverlay.classList.add('visible');
+            });
+
+            returnBtn.addEventListener('click', () => {
+                exitOverlay.classList.remove('visible');
+                if (state === 'stopped') {
+                    restartOracle();
+                }
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // Inicialização
+            window.addEventListener('load', () => {
+                initDecor();
+                resizeCanvas();
+                updateUI();
+                startContinuousShuffle();
+                requestAnimationFrame(draw);
+            });
+        })();
+    </script>
+</body>
+</html>
+```
