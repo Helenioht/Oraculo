@@ -49,6 +49,90 @@
             overflow: hidden;
         }
 
+        /* Camada de elementos assombrados em segundo plano */
+        #hauntedLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .haunted-prop {
+            position: absolute;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.35));
+        }
+
+        .witch-flyer {
+            top: 12%;
+            left: -18vw;
+            width: clamp(66px, 11vw, 110px);
+            opacity: 0.72;
+            animation: witchFly var(--w-dur, 16s) linear infinite;
+            animation-delay: var(--w-delay, 0s);
+        }
+
+        @keyframes witchFly {
+            0% {
+                transform: translate3d(-15vw, 18px, 0) rotate(-4deg) scaleX(1);
+                opacity: 0;
+            }
+            10% { opacity: 0.75; }
+            50% {
+                transform: translate3d(55vw, -22px, 0) rotate(3deg) scaleX(1);
+                opacity: 0.8;
+            }
+            90% { opacity: 0.72; }
+            100% {
+                transform: translate3d(118vw, 10px, 0) rotate(-2deg) scaleX(1);
+                opacity: 0;
+            }
+        }
+
+        .ghost-drift {
+            width: clamp(46px, 7vw, 72px);
+            opacity: 0.45;
+            animation: ghostFloat var(--g-dur, 9s) ease-in-out infinite;
+            animation-delay: var(--g-delay, 0s);
+        }
+
+        @keyframes ghostFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(0.96);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translate3d(var(--g-dx, 26px), -28px, 0) scale(1.06);
+                opacity: 0.65;
+            }
+        }
+
+        .owl-perch {
+            width: clamp(48px, 7.5vw, 74px);
+            opacity: 0.68;
+            animation: owlBob var(--o-dur, 5.5s) ease-in-out infinite;
+            animation-delay: var(--o-delay, 0s);
+        }
+
+        @keyframes owlBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(2.5deg); }
+        }
+
+        .crystal-orb {
+            width: clamp(46px, 7vw, 70px);
+            opacity: 0.62;
+            filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
+            animation: orbPulse var(--c-dur, 6.2s) ease-in-out infinite;
+            animation-delay: var(--c-delay, 0s);
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.45; }
+            50% { transform: translateY(-10px) scale(1.06); opacity: 0.85; }
+        }
+
         .star {
             position: absolute;
             background: var(--gold-light);
@@ -407,6 +491,92 @@
     <!-- Estrelas animadas ao fundo -->
     <div id="starfield"></div>
 
+    <!-- Camada de bruxas, corujas, fantasmas e bolas de cristal -->
+    <div id="hauntedLayer" aria-hidden="true">
+        <!-- Bruxa voando em vassoura 1 -->
+        <svg viewBox="0 0 140 80" class="haunted-prop witch-flyer" style="--w-dur: 15s; --w-delay: -2s; top: 14%;">
+            <path d="M8 58 L98 44" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 58 L22 48 M8 58 L24 63 M8 58 L18 68" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M68 48 C72 34, 84 30, 92 42 Z" fill="#312e81" stroke="#f5d77f" stroke-width="1.4"/>
+            <circle cx="84" cy="30" r="6.5" fill="#1e293b"/>
+            <path d="M76 27 L94 26 L84 9 Z" fill="#312e81" stroke="#f5d77f" stroke-width="1.4"/>
+            <path d="M72 28 L98 28" stroke="#f5d77f" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Bruxa voando em vassoura 2 -->
+        <svg viewBox="0 0 140 80" class="haunted-prop witch-flyer" style="--w-dur: 21s; --w-delay: -11s; top: 68%;">
+            <path d="M8 58 L98 44" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 58 L22 48 M8 58 L24 63 M8 58 L18 68" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M68 48 C72 34, 84 30, 92 42 Z" fill="#4c1d95" stroke="#f5d77f" stroke-width="1.4"/>
+            <circle cx="84" cy="30" r="6.5" fill="#1e293b"/>
+            <path d="M76 27 L94 26 L84 9 Z" fill="#4c1d95" stroke="#f5d77f" stroke-width="1.4"/>
+            <path d="M72 28 L98 28" stroke="#f5d77f" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Fantasma 1 -->
+        <svg viewBox="0 0 80 96" class="haunted-prop ghost-drift" style="left: 7%; top: 34%; --g-dur: 8.5s; --g-delay: -1s; --g-dx: 28px;">
+            <path d="M16 84 V42 C16 20, 64 20, 64 42 V84 L54 76 L44 85 L34 76 L24 85 Z" fill="rgba(226,232,240,0.72)" stroke="#e2e8f0" stroke-width="1.5"/>
+            <circle cx="32" cy="44" r="4.5" fill="#0f172a"/>
+            <circle cx="48" cy="44" r="4.5" fill="#0f172a"/>
+            <ellipse cx="40" cy="57" rx="5" ry="7" fill="#0f172a"/>
+        </svg>
+
+        <!-- Fantasma 2 -->
+        <svg viewBox="0 0 80 96" class="haunted-prop ghost-drift" style="right: 8%; top: 56%; --g-dur: 10.5s; --g-delay: -5s; --g-dx: -30px;">
+            <path d="M16 84 V42 C16 20, 64 20, 64 42 V84 L54 76 L44 85 L34 76 L24 85 Z" fill="rgba(196,181,253,0.65)" stroke="#ddd6fe" stroke-width="1.5"/>
+            <circle cx="32" cy="44" r="4.5" fill="#0f172a"/>
+            <circle cx="48" cy="44" r="4.5" fill="#0f172a"/>
+            <ellipse cx="40" cy="57" rx="4.5" ry="6" fill="#0f172a"/>
+        </svg>
+
+        <!-- Coruja 1 -->
+        <svg viewBox="0 0 80 88" class="haunted-prop owl-perch" style="left: 4%; bottom: 14%; --o-dur: 5.2s; --o-delay: -1.5s;">
+            <ellipse cx="40" cy="48" rx="22" ry="28" fill="#334155" stroke="#f5d77f" stroke-width="1.6"/>
+            <path d="M22 25 L31 32 M58 25 L49 32" stroke="#f5d77f" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="31" cy="42" r="8" fill="#f8fafc"/>
+            <circle cx="49" cy="42" r="8" fill="#f8fafc"/>
+            <circle cx="31" cy="42" r="3.6" fill="#0f172a"/>
+            <circle cx="49" cy="42" r="3.6" fill="#0f172a"/>
+            <path d="M40 46 L35 55 L45 55 Z" fill="#f59e0b"/>
+        </svg>
+
+        <!-- Coruja 2 -->
+        <svg viewBox="0 0 80 88" class="haunted-prop owl-perch" style="right: 5%; top: 24%; --o-dur: 6.4s; --o-delay: -3s;">
+            <ellipse cx="40" cy="48" rx="22" ry="28" fill="#1e293b" stroke="#f5d77f" stroke-width="1.6"/>
+            <circle cx="31" cy="42" r="7.5" fill="#fef08a"/>
+            <circle cx="49" cy="42" r="7.5" fill="#fef08a"/>
+            <circle cx="31" cy="42" r="3.4" fill="#0f172a"/>
+            <circle cx="49" cy="42" r="3.4" fill="#0f172a"/>
+            <path d="M40 46 L35 55 L45 55 Z" fill="#d4af37"/>
+        </svg>
+
+        <!-- Bola de cristal 1 -->
+        <svg viewBox="0 0 84 96" class="haunted-prop crystal-orb" style="left: 14%; top: 72%; --c-dur: 6.1s; --c-delay: -2s;">
+            <defs>
+                <radialGradient id="orbGrad1" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#e0f2fe"/>
+                    <stop offset="45%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
+                </radialGradient>
+            </defs>
+            <circle cx="42" cy="42" r="28" fill="url(#orbGrad1)" stroke="#bae6fd" stroke-width="1.6"/>
+            <path d="M22 72 Q42 64 62 72 L68 82 H16 Z" fill="#451a03" stroke="#d4af37" stroke-width="1.6"/>
+        </svg>
+
+        <!-- Bola de cristal 2 -->
+        <svg viewBox="0 0 84 96" class="haunted-prop crystal-orb" style="right: 13%; bottom: 18%; --c-dur: 7.4s; --c-delay: -4s;">
+            <defs>
+                <radialGradient id="orbGrad2" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#f3e8ff"/>
+                    <stop offset="45%" stop-color="#a855f7"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </radialGradient>
+            </defs>
+            <circle cx="42" cy="42" r="28" fill="url(#orbGrad2)" stroke="#e9d5ff" stroke-width="1.6"/>
+            <path d="M22 72 Q42 64 62 72 L68 82 H16 Z" fill="#312e81" stroke="#f5d77f" stroke-width="1.6"/>
+        </svg>
+    </div>
+
     <div class="app-shell">
         <!-- TOPO: Idiomas, Título, Som e Sair -->
         <header class="topbar">
@@ -639,7 +809,7 @@
                 Math.PI / 2,   // Baixo
                 Math.PI        // Esquerda
             ];
-            let optionSlots = [0, 1, 2, 3]; // qual opção está em cada slot
+            let optionSlots = [0, 1, 2, 3];
             let slotSwapProgress = 0;
             let lastSwapTime = performance.now();
             const SWAP_INTERVAL = 1150;
@@ -695,29 +865,114 @@
                 });
             })();
 
-            // Áudio Web Audio API
+            // Áudio Web Audio API (inclui sons macabros sutis)
+            function ensureAudio() {
+                if (!soundEnabled) return null;
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            }
+
             function playTone(freq, duration, type = 'sine', volume = 0.08) {
-                if (!soundEnabled) return;
+                const ctxAudio = ensureAudio();
+                if (!ctxAudio) return;
                 try {
-                    if (!audioCtx) {
-                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                        audioCtx = new AudioContextClass();
-                    }
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume();
-                    }
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
+                    const osc = ctxAudio.createOscillator();
+                    const gain = ctxAudio.createGain();
                     osc.type = type;
-                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                    osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+                    gain.gain.setValueAtTime(volume, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + duration);
                     osc.connect(gain);
-                    gain.connect(audioCtx.destination);
+                    gain.connect(ctxAudio.destination);
                     osc.start();
-                    osc.stop(audioCtx.currentTime + duration);
+                    osc.stop(ctxAudio.currentTime + duration);
                 } catch (_) {}
             }
+
+            function playMacabreSound(kind = 'whisper') {
+                const ctxAudio = ensureAudio();
+                if (!ctxAudio) return;
+                try {
+                    const now = ctxAudio.currentTime;
+                    if (kind === 'owl') {
+                        // Piado grave de coruja
+                        [520, 440].forEach((f, idx) => {
+                            const osc = ctxAudio.createOscillator();
+                            const gain = ctxAudio.createGain();
+                            osc.type = 'sine';
+                            const t0 = now + idx * 0.24;
+                            osc.frequency.setValueAtTime(f, t0);
+                            osc.frequency.exponentialRampToValueAtTime(f * 0.84, t0 + 0.19);
+                            gain.gain.setValueAtTime(0.0001, t0);
+                            gain.gain.linearRampToValueAtTime(0.055, t0 + 0.04);
+                            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.21);
+                            osc.connect(gain);
+                            gain.connect(ctxAudio.destination);
+                            osc.start(t0);
+                            osc.stop(t0 + 0.22);
+                        });
+                    } else if (kind === 'ghost') {
+                        // Lamento espectral com vibrato
+                        const osc = ctxAudio.createOscillator();
+                        const lfo = ctxAudio.createOscillator();
+                        const lfoGain = ctxAudio.createGain();
+                        const gain = ctxAudio.createGain();
+
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(340, now);
+                        osc.frequency.exponentialRampToValueAtTime(175, now + 1.15);
+
+                        lfo.type = 'sine';
+                        lfo.frequency.setValueAtTime(6.5, now);
+                        lfoGain.gain.setValueAtTime(18, now);
+                        lfo.connect(lfoGain);
+                        lfoGain.connect(osc.frequency);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.linearRampToValueAtTime(0.05, now + 0.22);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+                        osc.connect(gain);
+                        gain.connect(ctxAudio.destination);
+                        osc.start(now);
+                        lfo.start(now);
+                        osc.stop(now + 1.22);
+                        lfo.stop(now + 1.22);
+                    } else {
+                        // Sopro/drone sombrio para resposta final
+                        const osc = ctxAudio.createOscillator();
+                        const osc2 = ctxAudio.createOscillator();
+                        const gain = ctxAudio.createGain();
+                        osc.type = 'sawtooth';
+                        osc2.type = 'sine';
+                        osc.frequency.setValueAtTime(110, now);
+                        osc2.frequency.setValueAtTime(116.5, now); // trítono sutil
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.linearRampToValueAtTime(0.032, now + 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+                        osc.connect(gain);
+                        osc2.connect(gain);
+                        gain.connect(ctxAudio.destination);
+                        osc.start(now);
+                        osc2.start(now);
+                        osc.stop(now + 0.98);
+                        osc2.stop(now + 0.98);
+                    }
+                } catch (_) {}
+            }
+
+            // Disparos periódicos de sons macabros leves
+            setInterval(() => {
+                if (!soundEnabled || exitOverlay.classList.contains('visible')) return;
+                if (!audioCtx || audioCtx.state !== 'running') return;
+                playMacabreSound(Math.random() < 0.55 ? 'owl' : 'ghost');
+            }, 13500);
 
             // Detecção de gesto de balançar o celular (Shake)
             let lastAccel = null;
@@ -828,7 +1083,6 @@
                 stopStartTime = performance.now();
                 stopStartAngle = angle;
 
-                // Escolhe um dos 4 slots aleatoriamente para o pêndulo apontar
                 const chosenSlot = Math.floor(Math.random() * 4);
                 selectedOptionIndex = optionSlots[chosenSlot];
 
@@ -840,6 +1094,7 @@
                 targetAngle = angle + diff + twoPi * 2;
 
                 playTone(660, 0.16, 'sine', 0.08);
+                playMacabreSound('ghost');
                 updateUIState();
             }
 
@@ -848,6 +1103,7 @@
                 angularVel = 0.048;
                 lastSwapTime = performance.now();
                 playTone(440, 0.12, 'sine', 0.06);
+                playMacabreSound('owl');
                 updateUIState();
             }
 
@@ -872,11 +1128,12 @@
                 requestMotionPermissionIfNeeded();
                 soundEnabled = !soundEnabled;
                 soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-                if (soundEnabled) playTone(580, 0.1, 'sine', 0.07);
+                if (soundEnabled) playMacabreSound('owl');
             });
 
             exitBtn.addEventListener('click', () => {
                 exitOverlay.classList.add('visible');
+                playMacabreSound('ghost');
             });
 
             returnBtn.addEventListener('click', () => {
@@ -917,7 +1174,6 @@
 
                 ctx.clearRect(0, 0, w, h);
 
-                // Alterna posições das respostas enquanto gira
                 if (phase === 'swapping' && now - lastSwapTime > SWAP_INTERVAL) {
                     lastSwapTime = now;
                     shuffleSlots();
@@ -926,7 +1182,6 @@
                     slotSwapProgress = Math.max(0, slotSwapProgress - 0.04);
                 }
 
-                // Atualiza ângulo do pêndulo
                 if (phase === 'swapping') {
                     angle += angularVel;
                 } else if (phase === 'stopping') {
@@ -936,12 +1191,11 @@
                         angle = targetAngle;
                         phase = 'stopped';
                         playTone(880, 0.28, 'triangle', 0.11);
-                        playTone(1174, 0.35, 'sine', 0.07);
+                        playMacabreSound('whisper');
                         updateUIState();
                     }
                 }
 
-                // Círculo guia dourado
                 ctx.save();
                 ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
                 ctx.lineWidth = 1.5;
@@ -949,7 +1203,6 @@
                 ctx.arc(cx, cy, radius, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Desenha as 4 opções
                 const options = I18N[currentLang].options;
                 for (let i = 0; i < 4; i++) {
                     const slotAngle = BASE_SLOTS[i];
@@ -984,7 +1237,6 @@
                     ctx.fillText(options[optIdx], ox, oy + 0.5);
                 }
 
-                // Fio e cristal do pêndulo
                 const tipX = cx + Math.cos(angle) * (radius * 0.72);
                 const tipY = cy + Math.sin(angle) * (radius * 0.72);
 
@@ -995,7 +1247,6 @@
                 ctx.lineTo(tipX, tipY);
                 ctx.stroke();
 
-                // Ponta/Cristal
                 const grad = ctx.createRadialGradient(tipX, tipY, 2, tipX, tipY, 15);
                 grad.addColorStop(0, '#ffffff');
                 grad.addColorStop(0.4, '#f5d77f');
@@ -1005,7 +1256,6 @@
                 ctx.arc(tipX, tipY, 9.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Pivô central
                 ctx.fillStyle = '#d4af37';
                 ctx.beginPath();
                 ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
