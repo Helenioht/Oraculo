@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -101,6 +100,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
+            flex-wrap: wrap;
         }
 
         .lang-btn {
@@ -108,7 +108,7 @@
             color: var(--gold-light);
             border: 1px solid rgba(212, 175, 55, 0.38);
             border-radius: 6px;
-            padding: 5px 8px;
+            padding: 5px 7px;
             font-size: 11px;
             font-weight: 700;
             cursor: pointer;
@@ -223,7 +223,7 @@
             font-size: clamp(11.5px, 1.8vw, 13.5px);
             color: rgba(245, 215, 127, 0.92);
             text-align: center;
-            max-width: 520px;
+            max-width: 560px;
             line-height: 1.3;
             padding: 0 6px;
         }
@@ -415,6 +415,8 @@
                 <button type="button" data-lang="en" class="lang-btn">EN</button>
                 <button type="button" data-lang="es" class="lang-btn">ES</button>
                 <button type="button" data-lang="fr" class="lang-btn">FR</button>
+                <button type="button" data-lang="it" class="lang-btn">IT</button>
+                <button type="button" data-lang="de" class="lang-btn">DE</button>
             </div>
 
             <h1 id="appTitle" class="app-title font-mystic">Oráculo do Pêndulo</h1>
@@ -479,7 +481,7 @@
                 </div>
 
                 <p id="instructionText" class="instruction">
-                    Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo para parar o pêndulo!
+                    Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo, no pêndulo ou balance o celular para parar!
                 </p>
             </section>
 
@@ -514,11 +516,12 @@
         (function () {
             'use strict';
 
-            // 1. Traduções (PT, EN, ES, FR)
+            // 1. Traduções (PT, EN, ES, FR, IT, DE)
             const I18N = {
                 pt: {
+                    htmlLang: 'pt-BR',
                     title: 'Oráculo do Pêndulo',
-                    instruction: 'Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo ou no pêndulo para parar!',
+                    instruction: 'Mentalize sua pergunta enquanto as respostas mudam de lugar. Toque no botão abaixo, no pêndulo ou balance o celular para parar!',
                     statusSwapping: 'Alternando posições...',
                     statusStopping: 'O destino gira...',
                     answerPrefix: 'Resposta:',
@@ -532,8 +535,9 @@
                     options: ['SIM', 'NÃO', 'TALVEZ', 'JAMAIS']
                 },
                 en: {
+                    htmlLang: 'en',
                     title: 'Pendulum Oracle',
-                    instruction: 'Focus on your question while the answers keep shifting. Tap the button below or the pendulum to stop!',
+                    instruction: 'Focus on your question while the answers keep shifting. Tap the button below, the pendulum, or shake your phone to stop!',
                     statusSwapping: 'Shifting positions...',
                     statusStopping: 'Fate is turning...',
                     answerPrefix: 'Answer:',
@@ -547,8 +551,9 @@
                     options: ['YES', 'NO', 'MAYBE', 'NEVER']
                 },
                 es: {
+                    htmlLang: 'es',
                     title: 'Oráculo del Péndulo',
-                    instruction: 'Piensa en tu pregunta mientras las respuestas cambian de lugar. ¡Toca el botón de abajo o el péndulo para detenerlo!',
+                    instruction: 'Piensa en tu pregunta mientras las respuestas cambian de lugar. ¡Toca el botón de abajo, el péndulo o agita el teléfono para detenerlo!',
                     statusSwapping: 'Cambiando posiciones...',
                     statusStopping: 'El destino gira...',
                     answerPrefix: 'Respuesta:',
@@ -562,8 +567,9 @@
                     options: ['SÍ', 'NO', 'TAL VEZ', 'JAMÁS']
                 },
                 fr: {
+                    htmlLang: 'fr',
                     title: 'Oracle du Pendule',
-                    instruction: 'Pensez à votre question pendant que les réponses changent de place. Touchez le bouton ci-dessous ou le pendule pour arrêter !',
+                    instruction: 'Concentrez-vous sur votre question pendant que les réponses changent de place. Appuyez sur le bouton, le pendule ou secouez le téléphone pour arrêter !',
                     statusSwapping: 'Changement de positions...',
                     statusStopping: 'Le destin tourne...',
                     answerPrefix: 'Réponse :',
@@ -572,40 +578,79 @@
                     sound: 'Son',
                     exit: 'Quitter',
                     byeTitle: 'À bientôt !',
-                    byeMsg: 'Merci d’avoir consulté l’Oracle du Pendule. Que la clarté et la chance accompagnent votre chemin.',
+                    byeMsg: 'Merci d’avoir consulté l’Oracle du Pendule. Que la clarté et la chance éclairent votre chemin.',
                     returnBtn: 'Retourner à l’Oracle',
                     options: ['OUI', 'NON', 'PEUT-ÊTRE', 'JAMAIS']
+                },
+                it: {
+                    htmlLang: 'it',
+                    title: 'Oracolo del Pendolo',
+                    instruction: 'Concentrati sulla tua domanda mentre le risposte cambiano posto. Tocca il pulsante, il pendolo o scuoti il telefono per fermarlo!',
+                    statusSwapping: 'Cambio posizioni...',
+                    statusStopping: 'Il destino gira...',
+                    answerPrefix: 'Risposta:',
+                    btnStop: 'Tocca per Fermare il Pendolo',
+                    btnNew: 'Nuova Domanda',
+                    sound: 'Audio',
+                    exit: 'Esci',
+                    byeTitle: 'A presto!',
+                    byeMsg: 'Grazie per aver consultato l’Oracolo del Pendolo. Che chiarezza e fortuna illuminino il tuo cammino.',
+                    returnBtn: 'Torna all’Oracolo',
+                    options: ['SÌ', 'NO', 'FORSE', 'MAI']
+                },
+                de: {
+                    htmlLang: 'de',
+                    title: 'Pendel-Orakel',
+                    instruction: 'Konzentriere dich auf deine Frage, während die Antworten wechseln. Tippe unten, auf das Pendel oder schüttle das Handy zum Stoppen!',
+                    statusSwapping: 'Positionen wechseln...',
+                    statusStopping: 'Das Schicksal dreht sich...',
+                    answerPrefix: 'Antwort:',
+                    btnStop: 'Tippen zum Stoppen des Pendels',
+                    btnNew: 'Neue Frage',
+                    sound: 'Ton',
+                    exit: 'Beenden',
+                    byeTitle: 'Bis bald!',
+                    byeMsg: 'Danke, dass du das Pendel-Orakel befragt hast. Mögen Klarheit und Glück deinen Weg erhellen.',
+                    returnBtn: 'Zurück zum Orakel',
+                    options: ['JA', 'NEIN', 'VIELLEICHT', 'NIE']
                 }
             };
 
             let currentLang = 'pt';
             let soundEnabled = true;
             let audioCtx = null;
+            let motionBound = false;
 
-            // Mapeamento dos slots: slotOrder[posiçãoNoArco] = índice da opção em I18N[lang].options
-            let slotOrder = [0, 1, 2, 3];
-            let labelFade = 1;           // Opacidade suave durante troca de posições
-            let swapTimer = null;        // Intervalo contínuo de embaralhamento
-            const SWAP_INTERVAL_MS = 1350;
-
-            // Estados do pêndulo: 'oscillating' | 'stopping' | 'stopped'
-            let state = 'oscillating';
+            // Estado do Pêndulo
+            // phases: 'swapping' | 'stopping' | 'stopped'
+            let phase = 'swapping';
             let angle = 0;
-            let simTime = 0;
-            let targetSlot = -1;
-            let startStopAngle = 0;
-            let stopProgress = 0;
-            let lastFrameTime = 0;
+            let angularVel = 0.048;
+            let targetAngle = 0;
+            let stopStartTime = 0;
+            let stopStartAngle = 0;
+            let stopDuration = 1900;
+            let selectedOptionIndex = 0;
 
-            const SECTOR_ANGLES = [-0.75, -0.25, 0.25, 0.75];
+            // Posições angulares das 4 opções (em radianos)
+            const BASE_SLOTS = [
+                -Math.PI / 2, // Topo
+                0,             // Direita
+                Math.PI / 2,   // Baixo
+                Math.PI        // Esquerda
+            ];
+            let optionSlots = [0, 1, 2, 3]; // qual opção está em cada slot
+            let slotSwapProgress = 0;
+            let lastSwapTime = performance.now();
+            const SWAP_INTERVAL = 1150;
 
             // Elementos DOM
             const canvas = document.getElementById('pendulumCanvas');
             const ctx = canvas.getContext('2d');
-            const appTitle = document.getElementById('appTitle');
-            const instructionText = document.getElementById('instructionText');
             const statusPill = document.getElementById('statusPill');
             const mainActionBtn = document.getElementById('mainActionBtn');
+            const appTitle = document.getElementById('appTitle');
+            const instructionText = document.getElementById('instructionText');
             const soundBtn = document.getElementById('soundBtn');
             const soundIcon = document.getElementById('soundIcon');
             const soundLabel = document.getElementById('soundLabel');
@@ -615,134 +660,126 @@
             const byeTitle = document.getElementById('byeTitle');
             const byeMsg = document.getElementById('byeMsg');
             const returnBtn = document.getElementById('returnBtn');
-            const langBtns = document.querySelectorAll('.lang-btn');
 
-            let width = 600;
-            let height = 300;
-
-            // 2. Fundo de estrelas e círculo do zodíaco
-            function initDecor() {
-                const sf = document.getElementById('starfield');
-                for (let i = 0; i < 45; i++) {
+            // Estrelas de fundo
+            (function createStars() {
+                const starfield = document.getElementById('starfield');
+                const count = 58;
+                for (let i = 0; i < count; i++) {
                     const s = document.createElement('div');
                     s.className = 'star';
-                    const size = Math.random() * 2.2 + 0.8;
+                    const size = 1 + Math.random() * 2.4;
                     s.style.width = size + 'px';
                     s.style.height = size + 'px';
                     s.style.left = (Math.random() * 100) + '%';
                     s.style.top = (Math.random() * 100) + '%';
-                    s.style.setProperty('--dur', (2.5 + Math.random() * 4) + 's');
+                    s.style.setProperty('--dur', (2.8 + Math.random() * 4.5) + 's');
                     s.style.setProperty('--delay', (Math.random() * 4) + 's');
-                    sf.appendChild(s);
+                    starfield.appendChild(s);
                 }
+            })();
 
+            // Símbolos do zodíaco
+            (function createZodiac() {
                 const group = document.getElementById('zodiacSymbolsGroup');
-                const symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
-                symbols.forEach((sym, i) => {
-                    const rad = (i * 30 - 90) * (Math.PI / 180);
-                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                    text.setAttribute('x', 110 + 89 * Math.cos(rad));
-                    text.setAttribute('y', 110 + 89 * Math.sin(rad));
-                    text.textContent = sym;
-                    group.appendChild(text);
+                const glyphs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+                glyphs.forEach((g, i) => {
+                    const rad = (i / 12) * Math.PI * 2 - Math.PI / 2;
+                    const x = 110 + Math.cos(rad) * 89;
+                    const y = 110 + Math.sin(rad) * 89;
+                    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    t.setAttribute('x', x.toFixed(1));
+                    t.setAttribute('y', y.toFixed(1));
+                    t.textContent = g;
+                    group.appendChild(t);
                 });
-            }
+            })();
 
-            // 3. Áudio místico (Web Audio API)
-            function ensureAudio() {
-                if (!audioCtx) {
-                    const AC = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AC();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-            }
-
-            function playMysticMelody() {
+            // Áudio Web Audio API
+            function playTone(freq, duration, type = 'sine', volume = 0.08) {
                 if (!soundEnabled) return;
                 try {
-                    ensureAudio();
-                    const notes = [392.00, 493.88, 587.33, 739.99, 987.77];
-                    const now = audioCtx.currentTime;
-                    notes.forEach((freq, i) => {
-                        const start = now + i * 0.13;
-                        const osc = audioCtx.createOscillator();
-                        const over = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        const overGain = audioCtx.createGain();
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + duration);
+                } catch (_) {}
+            }
 
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, start);
-                        over.type = 'triangle';
-                        over.frequency.setValueAtTime(freq * 2, start);
-                        overGain.gain.value = 0.12;
+            // Detecção de gesto de balançar o celular (Shake)
+            let lastAccel = null;
+            let lastShakeTime = 0;
+            const SHAKE_THRESHOLD = 16.5;
+            const SHAKE_COOLDOWN = 950;
 
-                        osc.connect(gain);
-                        over.connect(overGain);
-                        overGain.connect(gain);
-                        gain.connect(audioCtx.destination);
+            function handleDeviceMotion(event) {
+                if (exitOverlay.classList.contains('visible')) return;
+                const acc = event.accelerationIncludingGravity || event.acceleration;
+                if (!acc || acc.x == null || acc.y == null || acc.z == null) return;
 
-                        gain.gain.setValueAtTime(0.001, start);
-                        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.04);
-                        gain.gain.exponentialRampToValueAtTime(0.001, start + 1.3);
+                if (!lastAccel) {
+                    lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+                    return;
+                }
 
-                        osc.start(start);
-                        over.start(start);
-                        osc.stop(start + 1.35);
-                        over.stop(start + 1.35);
-                    });
-                } catch (e) {
-                    // Ignora caso áudio esteja bloqueado
+                const delta = Math.hypot(
+                    acc.x - lastAccel.x,
+                    acc.y - lastAccel.y,
+                    acc.z - lastAccel.z
+                );
+
+                lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+
+                const now = performance.now();
+                if (delta > SHAKE_THRESHOLD && now - lastShakeTime > SHAKE_COOLDOWN) {
+                    lastShakeTime = now;
+                    triggerPrimaryAction();
                 }
             }
 
-            // 4. Embaralhamento contínuo com transição suave (fade out -> troca -> fade in)
-            function shuffleSlotsOnce() {
-                if (state !== 'oscillating') return;
-
-                // Fade out rápido
-                labelFade = 0.15;
-                setTimeout(() => {
-                    if (state !== 'oscillating') {
-                        labelFade = 1;
-                        return;
-                    }
-                    // Embaralha garantindo que mude a ordem
-                    const prev = slotOrder.join(',');
-                    let next = [...slotOrder];
-                    for (let tries = 0; tries < 6; tries++) {
-                        for (let i = next.length - 1; i > 0; i--) {
-                            const j = Math.floor(Math.random() * (i + 1));
-                            const tmp = next[i];
-                            next[i] = next[j];
-                            next[j] = tmp;
-                        }
-                        if (next.join(',') !== prev) break;
-                    }
-                    slotOrder = next;
-                    labelFade = 1;
-                }, 140);
-            }
-
-            function startContinuousShuffle() {
-                stopContinuousShuffle();
-                swapTimer = setInterval(shuffleSlotsOnce, SWAP_INTERVAL_MS);
-            }
-
-            function stopContinuousShuffle() {
-                if (swapTimer) {
-                    clearInterval(swapTimer);
-                    swapTimer = null;
+            function requestMotionPermissionIfNeeded() {
+                if (motionBound) return;
+                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                    DeviceMotionEvent.requestPermission()
+                        .then((state) => {
+                            if (state === 'granted' && !motionBound) {
+                                window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
+                                motionBound = true;
+                            }
+                        })
+                        .catch(() => {});
+                } else if ('DeviceMotionEvent' in window) {
+                    window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
+                    motionBound = true;
                 }
-                labelFade = 1;
             }
 
-            // 5. Atualização de Idioma e Textos
-            function updateUI() {
-                const t = I18N[currentLang];
-                document.title = t.title;
+            // Atualiza textos conforme idioma
+            function applyLanguage(lang) {
+                if (!I18N[lang]) return;
+                currentLang = lang;
+                document.documentElement.lang = I18N[lang].htmlLang;
+
+                document.querySelectorAll('.lang-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+
+                const t = I18N[lang];
                 appTitle.textContent = t.title;
+                document.title = t.title;
                 instructionText.textContent = t.instruction;
                 soundLabel.textContent = t.sound;
                 exitLabel.textContent = t.exit;
@@ -750,245 +787,92 @@
                 byeMsg.textContent = t.byeMsg;
                 returnBtn.textContent = t.returnBtn;
 
-                if (state === 'oscillating') {
+                updateUIState();
+            }
+
+            function updateUIState() {
+                const t = I18N[currentLang];
+                if (phase === 'swapping') {
                     statusPill.textContent = t.statusSwapping;
                     statusPill.classList.remove('highlight');
-                    mainActionBtn.textContent = t.btnStop;
                     mainActionBtn.disabled = false;
-                } else if (state === 'stopping') {
+                    mainActionBtn.textContent = t.btnStop;
+                } else if (phase === 'stopping') {
                     statusPill.textContent = t.statusStopping;
                     statusPill.classList.remove('highlight');
-                    mainActionBtn.textContent = t.statusStopping;
                     mainActionBtn.disabled = true;
-                } else if (state === 'stopped' && targetSlot >= 0) {
-                    const chosenWord = t.options[slotOrder[targetSlot]];
-                    statusPill.textContent = `${t.answerPrefix} ${chosenWord}`;
+                    mainActionBtn.textContent = t.btnStop;
+                } else {
+                    const label = t.options[selectedOptionIndex];
+                    statusPill.textContent = `${t.answerPrefix} ${label}`;
                     statusPill.classList.add('highlight');
-                    mainActionBtn.textContent = t.btnNew;
                     mainActionBtn.disabled = false;
+                    mainActionBtn.textContent = t.btnNew;
                 }
+            }
 
-                langBtns.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+            function shuffleSlots() {
+                const idxA = Math.floor(Math.random() * 4);
+                let idxB = Math.floor(Math.random() * 4);
+                if (idxB === idxA) idxB = (idxA + 1) % 4;
+                const tmp = optionSlots[idxA];
+                optionSlots[idxA] = optionSlots[idxB];
+                optionSlots[idxB] = tmp;
+                slotSwapProgress = 1;
+                playTone(520, 0.09, 'triangle', 0.045);
+            }
+
+            function stopPendulum() {
+                if (phase !== 'swapping') return;
+                phase = 'stopping';
+                stopStartTime = performance.now();
+                stopStartAngle = angle;
+
+                // Escolhe um dos 4 slots aleatoriamente para o pêndulo apontar
+                const chosenSlot = Math.floor(Math.random() * 4);
+                selectedOptionIndex = optionSlots[chosenSlot];
+
+                const desired = BASE_SLOTS[chosenSlot];
+                const twoPi = Math.PI * 2;
+                const normalizedCurrent = ((angle % twoPi) + twoPi) % twoPi;
+                let diff = desired - normalizedCurrent;
+                if (diff < 0) diff += twoPi;
+                targetAngle = angle + diff + twoPi * 2;
+
+                playTone(660, 0.16, 'sine', 0.08);
+                updateUIState();
+            }
+
+            function resetPendulum() {
+                phase = 'swapping';
+                angularVel = 0.048;
+                lastSwapTime = performance.now();
+                playTone(440, 0.12, 'sine', 0.06);
+                updateUIState();
+            }
+
+            function triggerPrimaryAction() {
+                requestMotionPermissionIfNeeded();
+                if (phase === 'swapping') {
+                    stopPendulum();
+                } else if (phase === 'stopped') {
+                    resetPendulum();
+                }
+            }
+
+            // Eventos UI
+            document.querySelectorAll('.lang-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    requestMotionPermissionIfNeeded();
+                    applyLanguage(btn.dataset.lang);
                 });
-            }
-
-            // 6. Controle de Estados
-            function triggerStopAndDraw() {
-                if (state !== 'oscillating') return;
-                ensureAudio();
-                // Para imediatamente o embaralhamento contínuo, fixando as posições atuais
-                stopContinuousShuffle();
-                startStopAngle = angle;
-                targetSlot = Math.floor(Math.random() * 4);
-                stopProgress = 0;
-                state = 'stopping';
-                updateUI();
-            }
-
-            function restartOracle() {
-                state = 'oscillating';
-                targetSlot = -1;
-                stopProgress = 0;
-                updateUI();
-                startContinuousShuffle();
-            }
-
-            // 7. Canvas Responsivo & Física do Pêndulo
-            function resizeCanvas() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                width = Math.max(100, rect.width);
-                height = Math.max(140, rect.height);
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-
-            function draw(now) {
-                if (!lastFrameTime) lastFrameTime = now;
-                const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-                lastFrameTime = now;
-
-                // Física suave
-                if (state === 'oscillating') {
-                    simTime += dt * 2.05;
-                    angle = Math.sin(simTime) * 0.82;
-                } else if (state === 'stopping') {
-                    stopProgress = Math.min(1, stopProgress + dt * 0.62);
-                    const targetAngle = SECTOR_ANGLES[targetSlot];
-                    const ease = 1 - Math.pow(1 - stopProgress, 3);
-                    const wobble = Math.sin(stopProgress * Math.PI * 5) * (1 - stopProgress) * 0.25;
-                    angle = startStopAngle + (targetAngle - startStopAngle) * ease + wobble;
-
-                    if (stopProgress >= 1) {
-                        angle = targetAngle;
-                        state = 'stopped';
-                        updateUI();
-                        playMysticMelody();
-                    }
-                }
-
-                ctx.clearRect(0, 0, width, height);
-
-                const pivotX = width / 2;
-                const pivotY = 44;
-                const rodLen = Math.max(85, Math.min(height - 96, width * 0.42));
-                const arcRadius = rodLen + 18;
-
-                // Arco dourado tracejado
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(pivotX, pivotY, arcRadius, Math.PI / 2 - 0.94, Math.PI / 2 + 0.94);
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.30)';
-                ctx.lineWidth = 1.8;
-                ctx.setLineDash([5, 6]);
-                ctx.stroke();
-                ctx.setLineDash([]);
-                ctx.restore();
-
-                // Os 4 pontos de resposta (ordem atual de slotOrder)
-                const words = I18N[currentLang].options;
-                SECTOR_ANGLES.forEach((secAngle, slotIdx) => {
-                    const px = pivotX + Math.sin(secAngle) * arcRadius;
-                    const py = pivotY + Math.cos(secAngle) * arcRadius;
-                    const isSelected = (state === 'stopped' && slotIdx === targetSlot);
-                    const word = words[slotOrder[slotIdx]];
-
-                    ctx.save();
-                    if (isSelected) {
-                        const pulse = 1 + Math.sin(now * 0.008) * 0.14;
-                        const glow = ctx.createRadialGradient(px, py, 2, px, py, 38 * pulse);
-                        glow.addColorStop(0, 'rgba(245, 215, 127, 0.95)');
-                        glow.addColorStop(0.45, 'rgba(212, 175, 55, 0.48)');
-                        glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
-                        ctx.fillStyle = glow;
-                        ctx.beginPath();
-                        ctx.arc(px, py, 38 * pulse, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Ponto marcador
-                    ctx.beginPath();
-                    ctx.arc(px, py, isSelected ? 10 : 6, 0, Math.PI * 2);
-                    ctx.fillStyle = isSelected ? '#f5d77f' : 'rgba(212, 175, 55, 0.45)';
-                    ctx.fill();
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(245, 215, 127, 0.75)';
-                    ctx.stroke();
-
-                    // Texto com fade suave durante a troca contínua
-                    ctx.globalAlpha = isSelected ? 1 : labelFade;
-                    ctx.font = `${isSelected ? '800' : '700'} ${isSelected ? '15px' : '12.5px'} Georgia, serif`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'top';
-                    ctx.fillStyle = isSelected ? '#f5d77f' : 'rgba(248, 250, 252, 0.9)';
-                    if (isSelected) {
-                        ctx.shadowColor = 'rgba(212, 175, 55, 0.95)';
-                        ctx.shadowBlur = 14;
-                    }
-                    ctx.fillText(word, px, py + 14);
-                    ctx.restore();
-                });
-
-                // Haste e Cristal do Pêndulo
-                const bobX = pivotX + Math.sin(angle) * rodLen;
-                const bobY = pivotY + Math.cos(angle) * rodLen;
-
-                ctx.save();
-                // Pino superior
-                ctx.beginPath();
-                ctx.arc(pivotX, pivotY, 6, 0, Math.PI * 2);
-                ctx.fillStyle = '#d4af37';
-                ctx.fill();
-                ctx.strokeStyle = '#f5d77f';
-                ctx.lineWidth = 1.4;
-                ctx.stroke();
-
-                // Corrente/Haste
-                ctx.beginPath();
-                ctx.moveTo(pivotX, pivotY);
-                ctx.lineTo(bobX, bobY);
-                const rodGrad = ctx.createLinearGradient(pivotX, pivotY, bobX, bobY);
-                rodGrad.addColorStop(0, '#f5d77f');
-                rodGrad.addColorStop(0.5, '#d4af37');
-                rodGrad.addColorStop(1, '#fff3c4');
-                ctx.strokeStyle = rodGrad;
-                ctx.lineWidth = 2.2;
-                ctx.stroke();
-
-                // Cristal Dourado
-                ctx.translate(bobX, bobY);
-                ctx.rotate(-angle);
-
-                const gemGlow = ctx.createRadialGradient(0, 4, 2, 0, 4, 26);
-                gemGlow.addColorStop(0, 'rgba(245, 215, 127, 0.6)');
-                gemGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
-                ctx.fillStyle = gemGlow;
-                ctx.beginPath();
-                ctx.arc(0, 4, 26, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(0, -10);
-                ctx.lineTo(10, 4);
-                ctx.lineTo(0, 22);
-                ctx.lineTo(-10, 4);
-                ctx.closePath();
-
-                const gemGrad = ctx.createLinearGradient(-10, -10, 10, 22);
-                gemGrad.addColorStop(0, '#fef9c3');
-                gemGrad.addColorStop(0.45, '#d4af37');
-                gemGrad.addColorStop(1, '#785a12');
-                ctx.fillStyle = gemGrad;
-                ctx.fill();
-                ctx.strokeStyle = '#f5d77f';
-                ctx.lineWidth = 1.2;
-                ctx.stroke();
-
-                // Reflexo central
-                ctx.beginPath();
-                ctx.moveTo(0, -10);
-                ctx.lineTo(4, 4);
-                ctx.lineTo(0, 22);
-                ctx.lineTo(-4, 4);
-                ctx.closePath();
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-                ctx.fill();
-
-                ctx.restore();
-
-                requestAnimationFrame(draw);
-            }
-
-            // 8. Eventos
-            mainActionBtn.addEventListener('click', () => {
-                if (state === 'oscillating') {
-                    triggerStopAndDraw();
-                } else if (state === 'stopped') {
-                    restartOracle();
-                }
-            });
-
-            canvas.addEventListener('pointerdown', (e) => {
-                e.preventDefault();
-                if (state === 'oscillating') {
-                    triggerStopAndDraw();
-                } else if (state === 'stopped') {
-                    restartOracle();
-                }
             });
 
             soundBtn.addEventListener('click', () => {
+                requestMotionPermissionIfNeeded();
                 soundEnabled = !soundEnabled;
                 soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-            });
-
-            langBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentLang = btn.dataset.lang;
-                    updateUI();
-                });
+                if (soundEnabled) playTone(580, 0.1, 'sine', 0.07);
             });
 
             exitBtn.addEventListener('click', () => {
@@ -997,23 +881,143 @@
 
             returnBtn.addEventListener('click', () => {
                 exitOverlay.classList.remove('visible');
-                if (state === 'stopped') {
-                    restartOracle();
-                }
             });
 
+            mainActionBtn.addEventListener('click', triggerPrimaryAction);
+            canvas.addEventListener('click', triggerPrimaryAction);
+
+            // Tenta ativar motion automaticamente em navegadores que não exigem requestPermission
+            if ('DeviceMotionEvent' in window && typeof DeviceMotionEvent.requestPermission !== 'function') {
+                window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
+                motionBound = true;
+            }
+
+            // Resize Canvas com DPR
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
             window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
 
-            // Inicialização
-            window.addEventListener('load', () => {
-                initDecor();
-                resizeCanvas();
-                updateUI();
-                startContinuousShuffle();
-                requestAnimationFrame(draw);
-            });
+            // Loop de animação
+            function easeOutCubic(x) {
+                return 1 - Math.pow(1 - x, 3);
+            }
+
+            function render(now) {
+                const w = canvas.clientWidth;
+                const h = canvas.clientHeight;
+                const cx = w / 2;
+                const cy = h / 2 + 8;
+                const radius = Math.max(54, Math.min(w, h) * 0.31);
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Alterna posições das respostas enquanto gira
+                if (phase === 'swapping' && now - lastSwapTime > SWAP_INTERVAL) {
+                    lastSwapTime = now;
+                    shuffleSlots();
+                }
+                if (slotSwapProgress > 0) {
+                    slotSwapProgress = Math.max(0, slotSwapProgress - 0.04);
+                }
+
+                // Atualiza ângulo do pêndulo
+                if (phase === 'swapping') {
+                    angle += angularVel;
+                } else if (phase === 'stopping') {
+                    const t = Math.min(1, (now - stopStartTime) / stopDuration);
+                    angle = stopStartAngle + (targetAngle - stopStartAngle) * easeOutCubic(t);
+                    if (t >= 1) {
+                        angle = targetAngle;
+                        phase = 'stopped';
+                        playTone(880, 0.28, 'triangle', 0.11);
+                        playTone(1174, 0.35, 'sine', 0.07);
+                        updateUIState();
+                    }
+                }
+
+                // Círculo guia dourado
+                ctx.save();
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Desenha as 4 opções
+                const options = I18N[currentLang].options;
+                for (let i = 0; i < 4; i++) {
+                    const slotAngle = BASE_SLOTS[i];
+                    const optIdx = optionSlots[i];
+                    const ox = cx + Math.cos(slotAngle) * radius;
+                    const oy = cy + Math.sin(slotAngle) * radius;
+
+                    const isSelected = phase === 'stopped' && optIdx === selectedOptionIndex;
+                    const boxW = Math.max(70, Math.min(104, w * 0.19));
+                    const boxH = 34;
+
+                    ctx.fillStyle = isSelected
+                        ? 'rgba(212, 175, 55, 0.30)'
+                        : 'rgba(11, 14, 26, 0.85)';
+                    ctx.strokeStyle = isSelected
+                        ? '#f5d77f'
+                        : 'rgba(212, 175, 55, 0.48)';
+                    ctx.lineWidth = isSelected ? 2.4 : 1.2;
+
+                    const rx = ox - boxW / 2;
+                    const ry = oy - boxH / 2;
+                    const r = 9;
+                    ctx.beginPath();
+                    ctx.roundRect(rx, ry, boxW, boxH, r);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = isSelected ? '#fffbeb' : '#f5d77f';
+                    ctx.font = `700 ${isSelected ? 14 : 12.5}px Georgia, serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(options[optIdx], ox, oy + 0.5);
+                }
+
+                // Fio e cristal do pêndulo
+                const tipX = cx + Math.cos(angle) * (radius * 0.72);
+                const tipY = cy + Math.sin(angle) * (radius * 0.72);
+
+                ctx.strokeStyle = 'rgba(245, 215, 127, 0.75)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(tipX, tipY);
+                ctx.stroke();
+
+                // Ponta/Cristal
+                const grad = ctx.createRadialGradient(tipX, tipY, 2, tipX, tipY, 15);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.4, '#f5d77f');
+                grad.addColorStop(1, '#8c6b1a');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(tipX, tipY, 9.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pivô central
+                ctx.fillStyle = '#d4af37';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+                requestAnimationFrame(render);
+            }
+
+            applyLanguage('pt');
+            requestAnimationFrame(render);
         })();
     </script>
 </body>
 </html>
-```
